@@ -6,11 +6,13 @@
     "addToCart": "Ajouter au panier",
     "selectOptions": "Sélectionner les options",
     "selectOption": "Sélectionner : {title}",
-    "close": "Fermer"
+    "close": "Fermer",
+    "adding": "Ajout en cours…"
   },
   "price": {
     "from": "À partir de",
-    "original": "Prix initial :"
+    "original": "Prix initial :",
+    "unavailable": "Prix indisponible"
   },
   "tabs": {
     "productInformation": "Informations produit",
@@ -20,6 +22,8 @@
     "type": "Type",
     "weight": "Poids",
     "dimensions": "Dimensions",
+    "weightValue": "{weight} g",
+    "dimensionsValue": "{length} L x {width} l x {height} H",
     "fastDelivery": "Livraison rapide",
     "fastDeliveryText": "Votre colis arrivera sous 3 à 5 jours ouvrables à votre point de retrait ou directement chez vous.",
     "simpleExchanges": "Échanges simples",
@@ -27,12 +31,17 @@
     "easyReturns": "Retours faciles",
     "easyReturnsText": "Renvoyez simplement votre produit et nous vous rembourserons. Sans poser de questions, nous ferons de notre mieux pour que votre retour se passe sans tracas."
   },
+  "panel": {
+    "details": "Détails",
+    "purchase": "Achat"
+  },
   "related": {
     "title": "Produits similaires",
     "subtitle": "Ces produits pourraient aussi vous intéresser."
   },
   "gallery": {
-    "imageAlt": "Image du produit {number}"
+    "imageAlt": "Image du produit {number}",
+    "frame": "Image {number} sur {total}"
   },
   "onboarding": {
     "created": "Votre produit de démonstration a été créé avec succès ! 🎉",

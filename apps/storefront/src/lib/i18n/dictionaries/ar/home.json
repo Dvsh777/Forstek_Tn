@@ -7,7 +7,28 @@
     "explore": "استكشف مجموعاتنا",
     "findCategory": "اعثر على فئتك",
     "discover": "اكتشف",
-    "destination": "وجهتك لاكتشافات الحياة اليومية"
+    "destination": "وجهتك لاكتشافات الحياة اليومية",
+    "cta": "تسوق كل المنتجات",
+    "showcaseLabel": "وصل حديثًا",
+    "showcaseCta": "عرض المنتج",
+    "showcaseEmpty": "منتجات جديدة قريبًا."
+  },
+  "categories": {
+    "title": "تسوق حسب الفئة",
+    "badges": {
+      "clothing": "أزياء",
+      "sports-nutrition": "رياضة",
+      "electronics-gadgets": "تقنية",
+      "lifestyle-home": "منزل"
+    }
+  },
+  "strip": {
+    "trendingTitle": "الأكثر رواجًا",
+    "latestTitle": "أحدث المنتجات",
+    "previous": "المنتجات السابقة",
+    "next": "المنتجات التالية",
+    "whatsappAsk": "اسأل عبر واتساب",
+    "whatsappMessage": "مرحبًا {store}، لدي سؤال حول {product}."
   },
   "collectionsAria": "المجموعات",
   "viewAll": "عرض الكل",
@@ -17,8 +38,11 @@
     "deliveryDescription": "نوصل طلباتك إلى باب منزلك أينما كنت في البلاد.",
     "whatsappTitle": "اطلب عبر واتساب",
     "whatsappDescription": "افتح أي منتج، اختر خياراتك وأرسل الطلب بنقرة واحدة.",
+    "whatsappLink": "راسلنا",
+    "whatsappMessage": "مرحبًا {store}، لدي سؤال.",
     "returnsTitle": "سياسة الإرجاع",
     "returnsDescription": "مدد الإرجاع وشروطه موضحة في صفحة الإرجاع.",
+    "returnsLink": "اقرأ سياسة الإرجاع",
     "pricesTitle": "الأسعار بـ {currency}",
     "pricesDescription": "اعرف ما تدفعه بالعملة المحلية دون مفاجآت في التحويل."
   }

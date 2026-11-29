@@ -6,8 +6,7 @@ import { useT } from "@lib/i18n/provider"
 import { notifyCartUpdated } from "@lib/util/cart-events"
 import { isVariantInStock } from "@lib/util/inventory"
 import { HttpTypes } from "@medusajs/types"
-import { Button } from "@modules/common/components/ui"
-import Divider from "@modules/common/components/divider"
+import { clx } from "@modules/common/components/ui"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
 import { isEqual } from "lodash"
 import { useParams, usePathname } from "next/navigation"
@@ -137,14 +136,21 @@ export default function ProductActions({
     handleAddToCart()
   }
 
+  const isDisabled =
+    !inStock ||
+    !selectedVariant ||
+    !!disabled ||
+    isAdding ||
+    !isValidVariant
+
   return (
     <>
-      <div className="flex flex-col gap-y-2" ref={actionsRef}>
+      <div className="flex flex-col" ref={actionsRef}>
         <form
           method="post"
           action={`/${countryCode}/cart/add`}
           onSubmit={handleSubmit}
-          className="flex flex-col gap-y-2"
+          className="flex flex-col gap-y-6 px-5 pb-5 pt-5"
           {...{
             toolname: "add_to_cart",
             tooldescription:
@@ -158,63 +164,90 @@ export default function ProductActions({
             value={isValidVariant ? selectedVariant?.id ?? "" : ""}
           />
           <input type="hidden" name="quantity" value="1" />
-          <div>
-            {(product.variants?.length ?? 0) > 1 && (
-              <div className="flex flex-col gap-y-4">
-                {(product.options || []).map((option) => {
-                  return (
-                    <div key={option.id}>
-                      <OptionSelect
-                        option={option}
-                        current={options[option.id]}
-                        updateOption={setOptionValue}
-                        title={option.title ?? ""}
-                        name={`options[${option.id}]`}
-                        data-testid="product-options"
-                        disabled={!!disabled || isAdding}
-                      />
-                    </div>
-                  )
-                })}
-                <Divider />
-              </div>
-            )}
-          </div>
+
+          {(product.variants?.length ?? 0) > 1 && (
+            <div className="flex flex-col gap-y-5">
+              {(product.options || []).map((option) => {
+                return (
+                  <div key={option.id}>
+                    <OptionSelect
+                      option={option}
+                      current={options[option.id]}
+                      updateOption={setOptionValue}
+                      title={option.title ?? ""}
+                      name={`options[${option.id}]`}
+                      data-testid="product-options"
+                      disabled={!!disabled || isAdding}
+                    />
+                  </div>
+                )
+              })}
+              <div aria-hidden="true" className="h-px w-full bg-white/[0.08]" />
+            </div>
+          )}
 
           <ProductPrice product={product} variant={selectedVariant} />
 
           {selectedVariant && isValidVariant && (
             <p
-              className="text-small-regular text-ui-fg-subtle"
+              className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400 rtl:tracking-normal"
               data-testid="product-availability"
             >
+              <span
+                aria-hidden="true"
+                className={clx(
+                  "h-1.5 w-1.5 shrink-0",
+                  inStock ? "bg-brand-accent" : "bg-zinc-600"
+                )}
+              />
               {inStock
                 ? t("product.actions.inStock")
                 : t("product.actions.outOfStock")}
             </p>
           )}
 
-          <Button
+          <button
             type="submit"
-            disabled={
-              !inStock ||
-              !selectedVariant ||
-              !!disabled ||
-              isAdding ||
-              !isValidVariant
-            }
-            variant="primary"
-            className="w-full h-10"
-            isLoading={isAdding}
+            disabled={isDisabled}
+            aria-busy={isAdding}
             data-testid="add-product-button"
+            className="group relative flex min-h-12 w-full items-center justify-center gap-3 overflow-hidden border border-white bg-white px-5 py-3 text-center font-mono text-[11px] font-semibold uppercase leading-tight tracking-[0.2em] text-black transition-colors duration-300 hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0c0f] disabled:cursor-not-allowed disabled:border-white/[0.10] disabled:bg-white/[0.04] disabled:text-zinc-600 rtl:tracking-normal"
           >
-            {!selectedVariant
-              ? t("product.actions.selectVariant")
-              : !inStock || !isValidVariant
-              ? t("product.actions.outOfStock")
-              : t("product.actions.addToCart")}
-          </Button>
+            <span>
+              {isAdding
+                ? t("product.actions.adding")
+                : !selectedVariant
+                ? t("product.actions.selectVariant")
+                : !inStock || !isValidVariant
+                ? t("product.actions.outOfStock")
+                : t("product.actions.addToCart")}
+            </span>
+
+            {isAdding ? (
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-3.5 shrink-0 animate-spin border border-black/25 border-t-black"
+              />
+            ) : (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                className={clx(
+                  "rtl-flip h-4 w-4 shrink-0 transition-transform duration-300",
+                  !isDisabled && "group-hover:translate-x-1"
+                )}
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            )}
+          </button>
         </form>
+
         <MobileActions
           product={product}
           variant={selectedVariant}

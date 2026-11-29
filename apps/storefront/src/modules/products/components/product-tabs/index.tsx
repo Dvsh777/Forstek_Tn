@@ -45,82 +45,96 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
   )
 }
 
+const specLabel =
+  "font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500 rtl:text-right rtl:tracking-normal"
+const specValue =
+  "mt-1.5 text-[13px] leading-[1.5] text-zinc-200 [overflow-wrap:anywhere] rtl:text-right"
+
 const ProductInfoTab = ({ product }: ProductTabsProps) => {
   const t = useT()
 
   return (
-    <div className="text-small-regular py-8">
-      <div className="grid grid-cols-2 gap-x-8">
-        <div className="flex flex-col gap-y-4">
-          <div>
-            <span className="font-semibold">{t("product.tabs.material")}</span>
-            <p>{product.material ? product.material : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">
-              {t("product.tabs.countryOfOrigin")}
-            </span>
-            <p>{product.origin_country ? product.origin_country : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">{t("product.tabs.type")}</span>
-            <p>{product.type ? product.type.value : "-"}</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-y-4">
-          <div>
-            <span className="font-semibold">{t("product.tabs.weight")}</span>
-            <p>{product.weight ? `${product.weight} g` : "-"}</p>
-          </div>
-          <div>
-            <span className="font-semibold">{t("product.tabs.dimensions")}</span>
-            <p>
-              {product.length && product.width && product.height
-                ? `${product.length}L x ${product.width}W x ${product.height}H`
-                : "-"}
-            </p>
-          </div>
-        </div>
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-5 px-5 pb-6 pt-1">
+      <div className="min-w-0">
+        <dt className={specLabel}>{t("product.tabs.material")}</dt>
+        <dd className={specValue}>{product.material ? product.material : "-"}</dd>
       </div>
-    </div>
+      <div className="min-w-0">
+        <dt className={specLabel}>{t("product.tabs.weight")}</dt>
+        <dd className={specValue}>
+          {product.weight
+            ? t("product.tabs.weightValue", { weight: product.weight })
+            : "-"}
+        </dd>
+      </div>
+      <div className="min-w-0">
+        <dt className={specLabel}>{t("product.tabs.countryOfOrigin")}</dt>
+        <dd className={specValue}>
+          {product.origin_country ? product.origin_country : "-"}
+        </dd>
+      </div>
+      <div className="min-w-0">
+        <dt className={specLabel}>{t("product.tabs.dimensions")}</dt>
+        <dd className={specValue}>
+          {product.length && product.width && product.height
+            ? t("product.tabs.dimensionsValue", {
+                length: product.length,
+                width: product.width,
+                height: product.height,
+              })
+            : "-"}
+        </dd>
+      </div>
+      <div className="min-w-0">
+        <dt className={specLabel}>{t("product.tabs.type")}</dt>
+        <dd className={specValue}>{product.type ? product.type.value : "-"}</dd>
+      </div>
+    </dl>
   )
 }
 
 const ShippingInfoTab = () => {
   const t = useT()
 
+  const items = [
+    {
+      icon: <FastDelivery size="16" />,
+      title: t("product.tabs.fastDelivery"),
+      text: t("product.tabs.fastDeliveryText"),
+    },
+    {
+      icon: <Refresh size="16" />,
+      title: t("product.tabs.simpleExchanges"),
+      text: t("product.tabs.simpleExchangesText"),
+    },
+    {
+      icon: <Back size="16" />,
+      title: t("product.tabs.easyReturns"),
+      text: t("product.tabs.easyReturnsText"),
+    },
+  ]
+
   return (
-    <div className="text-small-regular py-8">
-      <div className="grid grid-cols-1 gap-y-8">
-        <div className="flex items-start gap-x-2">
-          <FastDelivery />
-          <div>
-            <span className="font-semibold">
-              {t("product.tabs.fastDelivery")}
+    <ul className="flex flex-col gap-y-5 px-5 pb-6 pt-1">
+      {items.map((item) => (
+        <li key={item.title} className="flex items-start gap-x-3">
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/[0.10] bg-white/[0.03] text-zinc-400"
+          >
+            {item.icon}
+          </span>
+          <div className="min-w-0">
+            <span className="block text-[13px] font-medium text-zinc-200">
+              {item.title}
             </span>
-            <p className="max-w-sm">{t("product.tabs.fastDeliveryText")}</p>
+            <p className="mt-1 text-[12px] leading-[1.7] text-zinc-500">
+              {item.text}
+            </p>
           </div>
-        </div>
-        <div className="flex items-start gap-x-2">
-          <Refresh />
-          <div>
-            <span className="font-semibold">
-              {t("product.tabs.simpleExchanges")}
-            </span>
-            <p className="max-w-sm">{t("product.tabs.simpleExchangesText")}</p>
-          </div>
-        </div>
-        <div className="flex items-start gap-x-2">
-          <Back />
-          <div>
-            <span className="font-semibold">
-              {t("product.tabs.easyReturns")}
-            </span>
-            <p className="max-w-sm">{t("product.tabs.easyReturnsText")}</p>
-          </div>
-        </div>
-      </div>
-    </div>
+        </li>
+      ))}
+    </ul>
   )
 }
 

@@ -50,18 +50,22 @@ export default async function RelatedProducts({
 
   return (
     <div className="product-page-constraint">
-      <div className="flex flex-col items-center text-center mb-16">
-        <span className="text-base-regular text-gray-600 mb-6">
-          {t("product.related.title")}
-        </span>
-        <p className="text-2xl-regular text-ui-fg-base max-w-lg">
+      <div className="mb-8 flex flex-col gap-y-4 small:mb-12">
+        <div className="flex items-center gap-3">
+          <span className="h-px w-7 bg-white/50" />
+          <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-zinc-500 rtl:tracking-normal">
+            FORSTEK <span className="text-zinc-700">/</span>{" "}
+            {t("product.related.title")}
+          </span>
+        </div>
+        <p className="max-w-xl text-[clamp(1.5rem,2.4vw,2.1rem)] font-semibold leading-[1.1] tracking-[-0.045em] text-white">
           {t("product.related.subtitle")}
         </p>
       </div>
 
-      <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-5 small:grid-cols-3 small:gap-x-6 small:gap-y-8 medium:grid-cols-4">
         {products.map((product) => (
-          <li key={product.id}>
+          <li key={product.id} className="min-w-0">
             <Product region={region} product={product} />
           </li>
         ))}

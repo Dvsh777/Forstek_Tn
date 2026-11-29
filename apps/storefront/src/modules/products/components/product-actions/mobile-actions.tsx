@@ -1,5 +1,5 @@
 import { Dialog, Transition } from "@headlessui/react"
-import { Button, clx } from "@modules/common/components/ui"
+import { clx } from "@modules/common/components/ui"
 import React, { Fragment, useMemo } from "react"
 
 import useToggleState from "@lib/hooks/use-toggle-state"
@@ -23,6 +23,9 @@ type MobileActionsProps = {
   show: boolean
   optionsDisabled: boolean
 }
+
+const buttonBase =
+  "flex min-h-11 w-full items-center justify-center gap-3 border px-4 py-2.5 font-mono text-[10px] font-semibold uppercase leading-tight tracking-[0.18em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:cursor-not-allowed rtl:tracking-normal"
 
 const MobileActions: React.FC<MobileActionsProps> = ({
   product,
@@ -72,27 +75,29 @@ const MobileActions: React.FC<MobileActionsProps> = ({
           leaveTo="opacity-0"
         >
           <div
-            className="bg-white flex flex-col gap-y-3 justify-center items-center text-large-regular p-4 h-full w-full border-t border-gray-200"
+            className="pb-safe relative flex h-full w-full flex-col items-stretch justify-center gap-y-3 border-t border-white/[0.12] bg-[#0b0c0f]/95 px-4 pt-4 text-white shadow-[0_-20px_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl"
             data-testid="mobile-actions"
           >
-            <div className="flex items-center gap-x-2">
-              <span data-testid="mobile-title">{product.title}</span>
-              <span>—</span>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+            />
+
+            <div className="flex min-w-0 items-baseline justify-between gap-x-4">
+              <span
+                className="line-clamp-1 min-w-0 text-[13px] font-medium text-zinc-200 [overflow-wrap:anywhere]"
+                data-testid="mobile-title"
+              >
+                {product.title}
+              </span>
               {selectedPrice ? (
-                <div className="flex items-end gap-x-2 text-ui-fg-base">
+                <div className="flex shrink-0 items-baseline gap-x-2 text-white">
                   {selectedPrice.price_type === "sale" && (
-                    <p>
-                      <span className="line-through text-small-regular">
-                        {selectedPrice.original_price}
-                      </span>
-                    </p>
+                    <span className="text-[11px] tabular-nums text-zinc-600 line-through">
+                      {selectedPrice.original_price}
+                    </span>
                   )}
-                  <span
-                    className={clx({
-                      "text-ui-fg-interactive":
-                        selectedPrice.price_type === "sale",
-                    })}
-                  >
+                  <span className="text-[14px] font-semibold tabular-nums">
                     {selectedPrice.calculated_price}
                   </span>
                 </div>
@@ -100,39 +105,48 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 <div></div>
               )}
             </div>
-            <div className={clx("grid grid-cols-2 w-full gap-x-4", {
-              "!grid-cols-1": isSimple
-            })}>
-              {!isSimple && <Button
-                type="button"
-                onClick={open}
-                variant="secondary"
-                className="w-full"
-                data-testid="mobile-actions-button"
-              >
-                <div className="flex items-center justify-between w-full">
-                  <span>
+            <div
+              className={clx("grid w-full grid-cols-2 gap-x-3", {
+                "!grid-cols-1": isSimple,
+              })}
+            >
+              {!isSimple && (
+                <button
+                  type="button"
+                  onClick={open}
+                  className={clx(
+                    buttonBase,
+                    "justify-between border-white/[0.14] bg-white/[0.04] text-zinc-200 hover:border-white/40 hover:bg-white/[0.08]"
+                  )}
+                  data-testid="mobile-actions-button"
+                >
+                  <span className="min-w-0 truncate">
                     {variant
-                      ? Object.values(options).join(" / ")
+                      ? Object.values(options).join(" / ")
                       : t("product.actions.selectOptions")}
                   </span>
-                  <ChevronDown />
-                </div>
-              </Button>}
-              <Button
+                  <ChevronDown color="currentColor" />
+                </button>
+              )}
+              <button
                 type="button"
                 onClick={handleAddToCart}
-                disabled={!inStock || !variant}
-                className="w-full"
-                isLoading={isAdding}
+                disabled={!inStock || !variant || isAdding}
+                aria-busy={isAdding}
+                className={clx(
+                  buttonBase,
+                  "border-white bg-white text-black hover:bg-zinc-200 disabled:border-white/[0.10] disabled:bg-white/[0.04] disabled:text-zinc-600"
+                )}
                 data-testid="mobile-cart-button"
               >
-                {!variant
+                {isAdding
+                  ? t("product.actions.adding")
+                  : !variant
                   ? t("product.actions.selectVariant")
                   : !inStock
                   ? t("product.actions.outOfStock")
                   : t("product.actions.addToCart")}
-              </Button>
+              </button>
             </div>
           </div>
         </Transition>
@@ -148,7 +162,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-gray-700 bg-opacity-75 backdrop-blur-sm" />
+            <div className="fixed inset-0 bg-black/75 backdrop-blur-sm" />
           </Transition.Child>
 
           <div className="fixed bottom-0 inset-x-0">
@@ -163,20 +177,20 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 leaveTo="opacity-0"
               >
                 <Dialog.Panel
-                  className="w-full h-full transform overflow-hidden text-left flex flex-col gap-y-3"
+                  className="flex h-full w-full transform flex-col gap-y-3 overflow-hidden text-start"
                   data-testid="mobile-actions-modal"
                 >
-                  <div className="w-full flex justify-end pr-6">
+                  <div className="flex w-full justify-end px-4">
                     <button
                       onClick={close}
-                      className="bg-white w-12 h-12 rounded-full text-ui-fg-base flex justify-center items-center"
+                      className="flex h-11 w-11 items-center justify-center border border-white/[0.16] bg-[#0b0c0f] text-zinc-300 transition-colors duration-300 hover:border-white/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                       data-testid="close-modal-button"
                       aria-label={t("product.actions.close")}
                     >
                       <X />
                     </button>
                   </div>
-                  <div className="bg-white px-6 py-12">
+                  <div className="pb-safe border-t border-white/[0.12] bg-[#0b0c0f] px-5 py-8 text-white">
                     {(product.variants?.length ?? 0) > 1 && (
                       <div className="flex flex-col gap-y-6">
                         {(product.options || []).map((option) => {

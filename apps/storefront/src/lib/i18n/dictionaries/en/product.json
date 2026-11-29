@@ -6,11 +6,13 @@
     "addToCart": "Add to cart",
     "selectOptions": "Select Options",
     "selectOption": "Select {title}",
-    "close": "Close"
+    "close": "Close",
+    "adding": "Adding…"
   },
   "price": {
     "from": "From",
-    "original": "Original:"
+    "original": "Original:",
+    "unavailable": "Price unavailable"
   },
   "tabs": {
     "productInformation": "Product Information",
@@ -20,6 +22,8 @@
     "type": "Type",
     "weight": "Weight",
     "dimensions": "Dimensions",
+    "weightValue": "{weight} g",
+    "dimensionsValue": "{length}L x {width}W x {height}H",
     "fastDelivery": "Fast delivery",
     "fastDeliveryText": "Your package will arrive in 3-5 business days at your pick up location or in the comfort of your home.",
     "simpleExchanges": "Simple exchanges",
@@ -27,12 +31,17 @@
     "easyReturns": "Easy returns",
     "easyReturnsText": "Just return your product and we'll refund your money. No questions asked – we'll do our best to make sure your return is hassle-free."
   },
+  "panel": {
+    "details": "Details",
+    "purchase": "Purchase"
+  },
   "related": {
     "title": "Related products",
     "subtitle": "You might also want to check out these products."
   },
   "gallery": {
-    "imageAlt": "Product image {number}"
+    "imageAlt": "Product image {number}",
+    "frame": "Image {number} of {total}"
   },
   "onboarding": {
     "created": "Your demo product was successfully created! 🎉",

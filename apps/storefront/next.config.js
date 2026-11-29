@@ -50,6 +50,9 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
+    // The product thumbnails ask for quality 50; declaring it silences Next's
+    // "images.qualities" warning.
+    qualities: [50, 75],
     remotePatterns: [
       {
         protocol: "http",

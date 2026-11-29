@@ -22,6 +22,14 @@
     "account": "Compte",
     "cartEmpty": "Panier (0)"
   },
+  "categoryBar": {
+    "label": "Catégories",
+    "navLabel": "Catégories de produits",
+    "menuTitle": "Parcourir les catégories",
+    "allProducts": "Tous les produits",
+    "previous": "Catégories précédentes",
+    "next": "Catégories suivantes"
+  },
   "checkout": {
     "backToCart": "Retour au panier",
     "back": "Retour"

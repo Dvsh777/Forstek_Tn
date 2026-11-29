@@ -22,6 +22,14 @@
     "account": "الحساب",
     "cartEmpty": "السلة (0)"
   },
+  "categoryBar": {
+    "label": "الفئات",
+    "navLabel": "فئات المنتجات",
+    "menuTitle": "تصفح الفئات",
+    "allProducts": "جميع المنتجات",
+    "previous": "الفئات السابقة",
+    "next": "الفئات التالية"
+  },
   "checkout": {
     "backToCart": "العودة إلى سلة التسوق",
     "back": "رجوع"

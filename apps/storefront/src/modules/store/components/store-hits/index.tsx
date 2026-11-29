@@ -200,6 +200,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                           <Thumbnail
                             thumbnail={hit.thumbnail}
                             size="full"
+                            framed={false}
                           />
                         </div>
 

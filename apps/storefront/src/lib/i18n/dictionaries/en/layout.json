@@ -22,6 +22,14 @@
     "account": "Account",
     "cartEmpty": "Cart (0)"
   },
+  "categoryBar": {
+    "label": "Categories",
+    "navLabel": "Product categories",
+    "menuTitle": "Browse categories",
+    "allProducts": "All products",
+    "previous": "Previous categories",
+    "next": "Next categories"
+  },
   "checkout": {
     "backToCart": "Back to shopping cart",
     "back": "Back"

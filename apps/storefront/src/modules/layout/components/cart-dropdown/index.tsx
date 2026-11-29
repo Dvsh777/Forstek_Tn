@@ -105,12 +105,13 @@ const CartDropdown = ({
 
         {/* Header cart trigger */}
         <PopoverButton
-          className="group flex h-full items-center gap-2.5 text-[11px] font-medium tracking-wide text-zinc-400 transition-colors hover:text-white focus:outline-none"
+          className="group relative flex h-full items-stretch border-l border-white/[0.09] font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:bg-white/[0.05] hover:text-white hover:before:opacity-100 focus:outline-none rtl:tracking-normal"
           as="div"
         >
           <LocalizedClientLink
-            className="flex h-full items-center gap-2.5"
+            className="flex h-full items-center gap-2.5 px-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 small:px-5"
             href="/cart"
+            aria-label={t("layout.cart.cart")}
             data-testid="nav-cart-link"
           >
             <span className="relative flex items-center">
@@ -127,14 +128,16 @@ const CartDropdown = ({
                 <path d="M9 8V6a3 3 0 0 1 6 0v2" />
               </svg>
               {totalItems > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-white px-1 text-[8px] font-semibold text-black">
+                <span className="absolute -right-2 -top-2 flex h-3.5 min-w-3.5 items-center justify-center bg-white px-1 text-[8px] font-semibold text-black">
                   {totalItems}
                 </span>
               )}
             </span>
 
-            <span>{t("layout.cart.cart")}</span>
-            <span className="font-mono text-[10px] text-zinc-600 transition-colors group-hover:text-zinc-300">
+            <span className="hidden xsmall:inline">
+              {t("layout.cart.cart")}
+            </span>
+            <span className="font-mono text-[10px] text-zinc-500 transition-colors group-hover:text-zinc-300">
               ({totalItems})
             </span>
           </LocalizedClientLink>
@@ -202,6 +205,7 @@ const CartDropdown = ({
                             thumbnail={item.thumbnail}
                             images={item.variant?.product?.images}
                             size="square"
+                            framed={false}
                           />
                         </LocalizedClientLink>
 
@@ -285,7 +289,18 @@ const CartDropdown = ({
                     className="flex w-full items-center justify-center gap-3 bg-white px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-black transition-all hover:bg-zinc-200"
                   >
                     {t("layout.cart.goToCart")}
-                    <span aria-hidden="true">→</span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="rtl-flip h-3.5 w-3.5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
                   </LocalizedClientLink>
                 </div>
               </>

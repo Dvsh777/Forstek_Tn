@@ -1,253 +1,116 @@
-
-import { HttpTypes } from "@medusajs/types"
 import { getT } from "@lib/i18n/server"
-import { VERTICALS } from "@lib/util/verticals"
+import { getProductPrice } from "@lib/util/get-product-price"
+import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { getVerticalHref } from "@modules/home/components/featured-categories"
+import ArrowIcon from "@modules/home/components/arrow-icon"
+import Glint from "@modules/home/components/glint"
+import Thumbnail from "@modules/products/components/thumbnail"
 
-const TILES = [
-  {
-    placement: "small:row-span-2",
-    number: "01",
-    size: "text-[clamp(2.75rem,5.5vw,5.75rem)]",
-    decoration: "rounded-full",
-  },
-  {
-    placement: "small:col-span-2",
-    number: "02",
-    size: "text-[clamp(2.5rem,4.5vw,4.5rem)]",
-    decoration: "rotate-45",
-  },
-  {
-    placement: "",
-    number: "03",
-    size: "text-[clamp(1.8rem,2.5vw,2.6rem)]",
-    decoration: "rotate-12",
-  },
-  {
-    placement: "",
-    number: "04",
-    size: "text-[clamp(1.8rem,2.5vw,2.6rem)]",
-    decoration: "rounded-sm",
-  },
-]
+/** Entrance order for the `.fk-rise` elements. */
+const delay = (ms: number) => ({ "--fk-delay": `${ms}ms` } as React.CSSProperties)
 
-const Hero = async ({
-  categories,
-}: {
-  categories: HttpTypes.StoreProductCategory[]
-}) => {
+/**
+ * Two columns: headline, description and primary action on the left, and a
+ * framed showcase of one Medusa product on the right. With no product the frame
+ * stays, with a placeholder that leads to the store.
+ */
+const Hero = async ({ product }: { product?: HttpTypes.StoreProduct }) => {
   const t = await getT()
+  const price = product ? getProductPrice({ product }).cheapestPrice : null
 
   return (
     <section
       aria-labelledby="hero-heading"
       data-testid="home-hero"
-      className="relative isolate w-full overflow-hidden bg-[#080809] text-white"
+      className="w-full text-white"
     >
-      {/* Background atmosphere */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="absolute -top-48 left-[15%] h-[600px] w-[600px] rounded-full bg-white/[0.035] blur-[160px]" />
-        <div className="absolute right-[-15%] top-[35%] h-[500px] w-[500px] rounded-full bg-zinc-500/[0.035] blur-[150px]" />
-        <div className="absolute bottom-[-200px] left-[35%] h-[400px] w-[700px] rounded-full bg-white/[0.025] blur-[150px]" />
-        <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,0.15)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.15)_1px,transparent_1px)] [background-size:80px_80px]" />
-      </div>
+      <div className="content-container grid grid-cols-1 items-center gap-10 py-10 xsmall:py-14 small:grid-cols-[1.1fr_1fr] small:gap-14">
+        <div className="min-w-0">
+          <h1
+            id="hero-heading"
+            className="text-[clamp(3rem,7vw,6.75rem)] font-semibold leading-[0.92] tracking-[-0.06em] [text-wrap:balance] rtl:leading-[1.25] rtl:tracking-normal"
+          >
+            <span className="fk-rise block">{t("home.hero.titleLine1")}</span>
+            <span className="fk-rise mt-2 block text-zinc-400" style={delay(90)}>
+              {t("home.hero.titleLine2")}
+            </span>
+          </h1>
 
-      {/* Editorial introduction */}
-      <div className="content-container relative pb-10 pt-14 small:pb-14 small:pt-24">
+          <p
+            className="fk-rise mt-8 max-w-[48ch] text-base leading-relaxed text-zinc-300 rtl:max-w-none"
+            style={delay(180)}
+          >
+            {t("home.hero.intro")}
+          </p>
 
-        <div className="flex flex-col justify-between gap-10 small:flex-row small:items-end">
-
-          <div className="max-w-4xl">
-
-            <div className="mb-8 flex items-center gap-3">
-              <span className="h-px w-8 bg-white/70" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
-                {t("home.hero.kicker")}
-              </span>
-            </div>
-
-            <h1
-              id="hero-heading"
-              className="text-[clamp(3.5rem,9vw,8.5rem)] font-semibold leading-[0.82] tracking-[-0.075em]"
+          <div className="fk-rise mt-8" style={delay(270)}>
+            <LocalizedClientLink
+              href="/store"
+              data-testid="hero-cta"
+              className="group inline-flex min-h-[52px] items-center gap-4 border border-white bg-white px-7 py-3 text-sm font-semibold text-black transition-[transform,background-color,color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-transparent hover:text-white hover:shadow-[0_0_35px_rgba(255,255,255,0.15)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rtl:ml-auto rtl:flex rtl:w-fit"
             >
-              {t("home.hero.titleLine1")}
-              <span className="mt-3 block text-zinc-500">
-                {t("home.hero.titleLine2")}
-              </span>
-            </h1>
+              {t("home.hero.cta")}
+              <ArrowIcon />
+            </LocalizedClientLink>
+          </div>
+        </div>
 
+        {/* Showcase frame */}
+        <div className="fk-rise min-w-0" style={delay(200)}>
+        <LocalizedClientLink
+          href={product ? `/products/${product.handle}` : "/store"}
+          data-testid="hero-showcase"
+          className="group relative block border border-white/[0.11] bg-white/[0.025] p-2 backdrop-blur-2xl transition-[border-color,background-color,box-shadow] duration-500 hover:border-white/30 hover:bg-white/[0.055] hover:shadow-[0_20px_80px_rgba(0,0,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        >
+          {/* Glass reflection */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-50 transition-opacity duration-500 group-hover:opacity-100"
+          />
+
+          <div className="relative overflow-hidden">
+            <Thumbnail
+              thumbnail={product?.thumbnail}
+              images={product?.images}
+              alt={product?.title}
+              size="full"
+              className="!aspect-auto h-[320px] xsmall:h-[400px] small:h-[clamp(360px,52vh,520px)] [&_img]:group-hover:scale-[1.04]"
+            />
+            <Glint />
           </div>
 
-          <div className="max-w-[300px] pb-1 small:mr-3">
-
-            <p className="text-base leading-relaxed text-zinc-400">
-              {t("home.hero.intro")}
-            </p>
-
-            <div className="mt-7 flex items-center gap-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-white" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-                {t("home.hero.explore")}
-              </span>
+          <div className="flex items-end justify-between gap-4 px-3 pb-2 pt-4">
+            <div className="min-w-0">
+              {product ? (
+                <>
+                  <span className="block text-xs text-zinc-400">
+                    {t("home.hero.showcaseLabel")}
+                  </span>
+                  <span className="mt-1 block text-lg font-semibold leading-snug [overflow-wrap:anywhere]">
+                    {product.title}
+                  </span>
+                  {price && (
+                    <span className="mt-1 block text-sm tabular-nums text-zinc-300">
+                      {price.calculated_price}
+                    </span>
+                  )}
+                </>
+              ) : (
+                <span className="block text-sm text-zinc-300">
+                  {t("home.hero.showcaseEmpty")}
+                </span>
+              )}
             </div>
 
-          </div>
-        </div>
-
-        {/* Decorative divider */}
-        <div className="mt-14 flex items-center gap-4 border-t border-white/[0.10] pt-5">
-          <span className="font-mono text-[10px] text-zinc-600">
-            01 — 04
-          </span>
-          <div className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
-          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-600">
-            {t("home.hero.findCategory")}
-          </span>
-        </div>
-
-      </div>
-
-      {/* Category architecture */}
-      <div className="content-container relative pb-20">
-
-        <ul className="grid grid-cols-1 gap-3 small:grid-cols-[1.15fr_1fr_1fr] small:grid-rows-[minmax(210px,1fr)_minmax(210px,1fr)]">
-
-          {VERTICALS.map((vertical, index) => {
-            const tile = TILES[index]
-
-            if (!tile) return null
-
-            return (
-              <li
-                key={vertical.key}
-                className={`group relative isolate min-h-[220px] overflow-hidden border border-white/[0.11] bg-white/[0.025] backdrop-blur-2xl transition-all duration-500 hover:border-white/30 hover:bg-white/[0.055] hover:shadow-[0_20px_80px_rgba(0,0,0,0.45)] ${tile.placement}`}
-              >
-
-                <LocalizedClientLink
-                  href={getVerticalHref(vertical, categories)}
-                  data-testid="hero-category-link"
-                  className="relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 small:p-8"
-                >
-
-                  {/* Large background number */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-4 -top-12 select-none font-mono text-[clamp(9rem,19vw,17rem)] font-bold leading-none tracking-[-0.1em] text-white/[0.025] transition-all duration-700 group-hover:-translate-y-3 group-hover:text-white/[0.065]"
-                  >
-                    {tile.number}
-                  </span>
-
-                  {/* Ambient light */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -z-10 opacity-50 transition-opacity duration-700 group-hover:opacity-100"
-                    style={{
-                      background:
-                        "radial-gradient(ellipse at 15% 0%, rgba(255,255,255,0.13), transparent 65%)",
-                    }}
-                  />
-
-                  {/* Glass reflection */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-50 group-hover:opacity-100"
-                  />
-
-                  {/* Top line */}
-                  <div className="relative flex items-center justify-between">
-
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-[10px] tracking-[0.2em] text-zinc-500">
-                        {vertical.position || tile.number}
-                      </span>
-                      <span className="h-px w-7 bg-zinc-700 transition-all duration-500 group-hover:w-12 group-hover:bg-zinc-300" />
-                    </div>
-
-                    <span className="border border-white/[0.12] bg-white/[0.035] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400 backdrop-blur-xl transition-all group-hover:border-white/40 group-hover:text-white">
-                      {t("home.hero.discover")}
-                    </span>
-
-                  </div>
-
-                  {/* Decorative geometry */}
-                  <div
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute right-12 top-1/2 hidden h-16 w-16 border border-white/[0.10] transition-all duration-700 group-hover:scale-125 group-hover:rotate-90 group-hover:border-white/25 small:block ${tile.decoration}`}
-                  >
-                    <div className="absolute inset-3 border border-white/[0.08]" />
-                  </div>
-
-                  {/* Bottom content */}
-                  <div className="relative z-10 flex items-end justify-between gap-4">
-
-                    <div className="flex min-w-0 flex-col gap-3">
-
-                      <span
-                        className={`font-semibold leading-[0.9] tracking-[-0.055em] text-white transition-transform duration-500 group-hover:translate-x-1 ${tile.size}`}
-                      >
-                        {t(`verticals.${vertical.key}.name`)}
-                      </span>
-
-                      <span className="max-w-[30ch] text-[13px] leading-relaxed text-zinc-500 transition-colors duration-300 group-hover:text-zinc-300">
-                        {t(`verticals.${vertical.key}.examples`)}
-                      </span>
-
-                    </div>
-
-                    {/* Interactive arrow */}
-                    <span
-                      aria-hidden="true"
-                      className="flex h-12 w-12 shrink-0 items-center justify-center border border-white/[0.15] bg-white/[0.035] text-white backdrop-blur-xl transition-all duration-500 group-hover:border-white group-hover:bg-white group-hover:text-black group-hover:shadow-[0_0_35px_rgba(255,255,255,0.15)]"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="rtl-flip h-5 w-5 transition-transform duration-500 group-hover:translate-x-1"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M5 12h14" />
-                        <path d="m13 6 6 6-6 6" />
-                      </svg>
-                    </span>
-
-                  </div>
-
-                  {/* Hover sheen */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.06] via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-                  />
-
-                </LocalizedClientLink>
-              </li>
-            )
-          })}
-
-        </ul>
-
-        {/* Bottom information */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.09] pt-6">
-
-          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-600">
-            {t("home.hero.destination")}
-          </span>
-
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-zinc-700" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500">
-              {t("layout.menu.tunisia")}
+            <span className="flex min-h-[44px] shrink-0 items-center gap-2 border border-white/[0.15] bg-white/[0.035] px-3 transition-[background-color,border-color,color,box-shadow] duration-500 group-hover:border-white group-hover:bg-white group-hover:text-black group-hover:shadow-[0_0_35px_rgba(255,255,255,0.15)]">
+              <span className="sr-only xsmall:not-sr-only xsmall:text-xs">
+                {product ? t("home.hero.showcaseCta") : t("home.hero.cta")}
+              </span>
+              <ArrowIcon />
             </span>
           </div>
-
+        </LocalizedClientLink>
         </div>
-
       </div>
     </section>
   )

@@ -1,4 +1,4 @@
-import { Text, clx } from "@modules/common/components/ui"
+import { clx } from "@modules/common/components/ui"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
 import React from "react"
 
@@ -47,36 +47,34 @@ const Item: React.FC<AccordionItemProps> = ({
     <AccordionPrimitive.Item
       {...props}
       className={clx(
-        "border-grey-20 group border-t last:mb-0 last:border-b",
-        "py-3",
+        "group border-t border-white/[0.09] last:mb-0 last:border-b",
         className
       )}
     >
-      <AccordionPrimitive.Header className="px-1">
-        <div className="flex flex-col">
-          <div className="flex w-full items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Text className="text-ui-fg-subtle text-sm">{title}</Text>
-            </div>
-            <AccordionPrimitive.Trigger>
-              {customTrigger || <MorphingTrigger />}
-            </AccordionPrimitive.Trigger>
-          </div>
-          {subtitle && (
-            <Text as="span" className="mt-1 text-sm">
-              {subtitle}
-            </Text>
-          )}
-        </div>
+      <AccordionPrimitive.Header>
+        {/* The whole row is the trigger, not just the plus. */}
+        <AccordionPrimitive.Trigger className="group/trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-start transition-colors duration-300 hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60">
+          <span className="flex min-w-0 flex-col gap-y-1">
+            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-300 transition-colors duration-300 [overflow-wrap:anywhere] group-hover/trigger:text-white rtl:tracking-normal">
+              {title}
+            </span>
+            {subtitle && (
+              <span className="text-[12px] text-zinc-500">{subtitle}</span>
+            )}
+          </span>
+          {customTrigger || <MorphingTrigger />}
+        </AccordionPrimitive.Trigger>
       </AccordionPrimitive.Header>
       <AccordionPrimitive.Content
         forceMount={forceMountContent}
         className={clx(
-          "radix-state-closed:animate-accordion-close radix-state-open:animate-accordion-open radix-state-closed:pointer-events-none px-1"
+          "overflow-hidden radix-state-closed:animate-accordion-close radix-state-open:animate-accordion-open radix-state-closed:pointer-events-none"
         )}
       >
-        <div className="inter-base-regular group-radix-state-closed:animate-accordion-close">
-          {description && <Text>{description}</Text>}
+        <div className="group-radix-state-closed:animate-accordion-close">
+          {description && (
+            <p className="px-5 pb-3 text-[13px] text-zinc-400">{description}</p>
+          )}
           <div className="w-full">{children}</div>
         </div>
       </AccordionPrimitive.Content>
@@ -86,14 +84,16 @@ const Item: React.FC<AccordionItemProps> = ({
 
 Accordion.Item = Item
 
+/** Sharp plus that turns into a minus when the item is open. */
 const MorphingTrigger = () => {
   return (
-    <div className="text-grey-90 hover:bg-grey-5 active:bg-grey-5 active:text-violet-60 focus:border-violet-60 disabled:text-grey-30 bg-transparent disabled:bg-transparent rounded-rounded group relative p-[6px]">
-      <div className="h-5 w-5">
-        <span className="bg-grey-50 rounded-circle group-radix-state-open:rotate-90 absolute inset-y-[31.75%] left-[48%] right-1/2 w-[1.5px] duration-300" />
-        <span className="bg-grey-50 rounded-circle group-radix-state-open:rotate-90 group-radix-state-open:left-1/2 group-radix-state-open:right-1/2 absolute inset-x-[31.75%] top-[48%] bottom-1/2 h-[1.5px] duration-300" />
-      </div>
-    </div>
+    <span
+      aria-hidden="true"
+      className="relative flex h-7 w-7 shrink-0 items-center justify-center border border-white/[0.12] text-zinc-400 transition-colors duration-300 group-hover/trigger:border-white/30 group-hover/trigger:text-white"
+    >
+      <span className="absolute h-px w-3 bg-current" />
+      <span className="absolute h-3 w-px bg-current transition-transform duration-300 group-radix-state-open:rotate-90" />
+    </span>
   )
 }
 

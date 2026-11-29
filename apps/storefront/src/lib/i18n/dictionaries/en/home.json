@@ -7,7 +7,28 @@
     "explore": "Explore our collections",
     "findCategory": "Find your category",
     "discover": "Discover",
-    "destination": "A destination for everyday discoveries"
+    "destination": "A destination for everyday discoveries",
+    "cta": "Shop all products",
+    "showcaseLabel": "Just arrived",
+    "showcaseCta": "View product",
+    "showcaseEmpty": "New products are on the way."
+  },
+  "categories": {
+    "title": "Shop by category",
+    "badges": {
+      "clothing": "Wear",
+      "sports-nutrition": "Train",
+      "electronics-gadgets": "Tech",
+      "lifestyle-home": "Living"
+    }
+  },
+  "strip": {
+    "trendingTitle": "Trending now",
+    "latestTitle": "New arrivals",
+    "previous": "Previous products",
+    "next": "Next products",
+    "whatsappAsk": "Ask on WhatsApp",
+    "whatsappMessage": "Hello {store}, I have a question about {product}."
   },
   "collectionsAria": "Collections",
   "viewAll": "View all",
@@ -17,8 +38,11 @@
     "deliveryDescription": "Orders ship to your door, wherever you are in the country.",
     "whatsappTitle": "Order on WhatsApp",
     "whatsappDescription": "Open any product, pick your options and send the order in one tap.",
+    "whatsappLink": "Message us",
+    "whatsappMessage": "Hello {store}, I have a question.",
     "returnsTitle": "Return policy",
     "returnsDescription": "Return windows and conditions are set out on our returns page.",
+    "returnsLink": "Read the return policy",
     "pricesTitle": "Prices in {currency}",
     "pricesDescription": "See what you pay in local currency, with no conversion surprises."
   }

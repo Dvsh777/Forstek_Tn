@@ -203,7 +203,7 @@ const Search = () => {
         }}
         aria-label={t("layout.search.ariaLabel")}
         title={t("layout.search.ariaLabel")}
-        className="group flex h-10 w-10 items-center justify-center border border-transparent text-zinc-400 transition-all duration-200 hover:border-white/[0.12] hover:bg-white/[0.04] hover:text-white"
+        className="group relative flex h-full w-11 items-center justify-center border-l border-white/[0.09] text-zinc-300 transition-colors duration-300 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:bg-white/[0.05] hover:text-white hover:before:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 small:w-12"
         data-testid="nav-search-button"
       >
         <MagnifyingGlass className="h-[17px] w-[17px] transition-transform duration-300 group-hover:scale-110" />

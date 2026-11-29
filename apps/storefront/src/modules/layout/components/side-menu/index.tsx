@@ -44,7 +44,7 @@ const SideMenu = ({
               {/* Menu trigger */}
               <Popover.Button
                 data-testid="nav-menu-button"
-                className="group flex h-full items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400 transition-colors hover:text-white focus:outline-none"
+                className="group relative flex h-full items-center gap-3 border-x border-white/[0.09] px-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-300 transition-colors duration-300 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:bg-white/[0.05] hover:text-white hover:before:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 rtl:tracking-normal small:px-5"
               >
                 <span className="flex flex-col gap-[5px]">
                   <span className="h-px w-5 bg-current transition-all duration-300 group-hover:w-7" />

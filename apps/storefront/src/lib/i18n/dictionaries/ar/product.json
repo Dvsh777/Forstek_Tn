@@ -6,11 +6,13 @@
     "addToCart": "أضف إلى السلة",
     "selectOptions": "اختر الخيارات",
     "selectOption": "اختر {title}",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "adding": "جارٍ الإضافة…"
   },
   "price": {
     "from": "ابتداءً من",
-    "original": "السعر الأصلي:"
+    "original": "السعر الأصلي:",
+    "unavailable": "السعر غير متوفر"
   },
   "tabs": {
     "productInformation": "معلومات المنتج",
@@ -20,6 +22,8 @@
     "type": "النوع",
     "weight": "الوزن",
     "dimensions": "الأبعاد",
+    "weightValue": "{weight} غ",
+    "dimensionsValue": "الطول {length} × العرض {width} × الارتفاع {height}",
     "fastDelivery": "توصيل سريع",
     "fastDeliveryText": "ستصل طردك خلال 3 إلى 5 أيام عمل إلى نقطة الاستلام أو إلى منزلك مباشرة.",
     "simpleExchanges": "استبدال سهل",
@@ -27,12 +31,17 @@
     "easyReturns": "إرجاع سهل",
     "easyReturnsText": "أعد المنتج وسنردّ لك أموالك دون أي أسئلة. سنبذل قصارى جهدنا لتكون عملية الإرجاع سلسة."
   },
+  "panel": {
+    "details": "التفاصيل",
+    "purchase": "الشراء"
+  },
   "related": {
     "title": "منتجات ذات صلة",
     "subtitle": "قد ترغب أيضًا في الاطلاع على هذه المنتجات."
   },
   "gallery": {
-    "imageAlt": "صورة المنتج {number}"
+    "imageAlt": "صورة المنتج {number}",
+    "frame": "الصورة {number} من {total}"
   },
   "onboarding": {
     "created": "تم إنشاء منتجك التجريبي بنجاح! 🎉",

@@ -7,7 +7,28 @@
     "explore": "Explorez nos collections",
     "findCategory": "Trouvez votre catégorie",
     "discover": "Découvrir",
-    "destination": "Une destination pour les découvertes du quotidien"
+    "destination": "Une destination pour les découvertes du quotidien",
+    "cta": "Voir tous les produits",
+    "showcaseLabel": "Tout juste arrivé",
+    "showcaseCta": "Voir le produit",
+    "showcaseEmpty": "De nouveaux produits arrivent bientôt."
+  },
+  "categories": {
+    "title": "Acheter par catégorie",
+    "badges": {
+      "clothing": "Mode",
+      "sports-nutrition": "Sport",
+      "electronics-gadgets": "Tech",
+      "lifestyle-home": "Maison"
+    }
+  },
+  "strip": {
+    "trendingTitle": "Tendances du moment",
+    "latestTitle": "Nouveautés",
+    "previous": "Produits précédents",
+    "next": "Produits suivants",
+    "whatsappAsk": "Demander sur WhatsApp",
+    "whatsappMessage": "Bonjour {store}, j'ai une question sur {product}."
   },
   "collectionsAria": "Collections",
   "viewAll": "Tout voir",
@@ -17,8 +38,11 @@
     "deliveryDescription": "Les commandes sont livrées à votre porte, où que vous soyez dans le pays.",
     "whatsappTitle": "Commandez sur WhatsApp",
     "whatsappDescription": "Ouvrez un produit, choisissez vos options et envoyez la commande en un clic.",
+    "whatsappLink": "Nous écrire",
+    "whatsappMessage": "Bonjour {store}, j'ai une question.",
     "returnsTitle": "Politique de retour",
     "returnsDescription": "Les délais et conditions de retour sont détaillés sur notre page de retours.",
+    "returnsLink": "Lire la politique de retour",
     "pricesTitle": "Prix en {currency}",
     "pricesDescription": "Voyez ce que vous payez en monnaie locale, sans mauvaise surprise de conversion."
   }

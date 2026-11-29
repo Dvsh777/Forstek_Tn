@@ -232,6 +232,167 @@ html[dir="rtl"] .rtl-flip {
   scale: -1 1;
 }
 
+/*
+ * FORSTEK product light: a diagonal glint that crosses an image stage while
+ * its card (`.group`) is hovered. Used by the server-rendered product cards; the
+ * store listing keeps an equivalent copy scoped inside store-hits.
+ */
+.fk-glint {
+  opacity: 0;
+}
+
+.fk-glint-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.015) 25%,
+    rgba(255, 255, 255, 0.11) 43%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0.12) 57%,
+    rgba(255, 255, 255, 0.015) 75%,
+    transparent 100%
+  );
+  filter: blur(5px);
+  opacity: 0;
+}
+
+.group:hover .fk-glint {
+  opacity: 1;
+}
+
+.group:hover .fk-glint-beam {
+  animation: fk-glint-sweep 850ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes fk-glint-sweep {
+  0% {
+    opacity: 0;
+    transform: translate(250%, 55%) rotate(45deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-250%, -55%) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-glint,
+  .fk-glint-beam {
+    display: none;
+  }
+}
+
+/*
+ * The homepage is one flat canvas, so the sticky header casts no shadow onto it.
+ * Other pages keep the shadow.
+ */
+body:has([data-home-canvas]) .fk-site-header {
+  box-shadow: none;
+}
+
+/*
+ * FORSTEK homepage motion. `.fk-rise` plays once on load. `.fk-reveal-item`
+ * plays when its block scrolls into view (modules/home/components/reveal).
+ * Both are staggered with the --fk-delay variable. The fill is "backwards", so
+ * no transform is left behind to disturb hover movement.
+ */
+.fk-rise,
+[data-reveal="visible"] .fk-reveal-item {
+  animation: fk-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--fk-delay, 0ms)
+    backwards;
+}
+
+[data-reveal="hidden"] .fk-reveal-item {
+  opacity: 0;
+}
+
+@keyframes fk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Clothing card: the stitching runs while hovered. */
+.group:hover .fk-stitch {
+  animation: fk-stitch 900ms linear infinite;
+}
+
+@keyframes fk-stitch {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+/* Clothing card: the garment swings once on its hanger, around the hook. */
+.fk-sway {
+  transform-origin: 50px 11px;
+}
+
+.group:hover .fk-sway {
+  animation: fk-sway 1.4s ease-in-out;
+}
+
+@keyframes fk-sway {
+  20% {
+    transform: rotate(5deg);
+  }
+  45% {
+    transform: rotate(-3.5deg);
+  }
+  65% {
+    transform: rotate(2deg);
+  }
+  82% {
+    transform: rotate(-1deg);
+  }
+}
+
+/* Electronics card: one scan from top to bottom. */
+.fk-scan {
+  top: 0;
+  opacity: 0;
+}
+
+.group:hover .fk-scan {
+  animation: fk-scan 1.3s ease-in-out;
+}
+
+@keyframes fk-scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-rise,
+  .fk-reveal-item,
+  .group:hover .fk-stitch,
+  .group:hover .fk-sway,
+  .group:hover .fk-scan {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
