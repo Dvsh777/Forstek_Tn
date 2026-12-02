@@ -1,0 +1,40 @@
+{
+  "eyebrow": "FORSTEK / FAVORITES",
+  "meta": {
+    "title": "Favorites",
+    "description": "The products you saved to your FORSTEK customer profile."
+  },
+  "title": "Your favorites",
+  "subtitle": "Saved to your customer profile, so they follow you on every device.",
+  "countOne": "{count} saved product",
+  "countOther": "{count} saved products",
+  "signedOut": {
+    "title": "Sign in to see your favorites",
+    "text": "Favorites are saved to your customer profile. Sign in to view the products you saved and to save new ones.",
+    "signIn": "Sign in",
+    "createAccount": "Create an account"
+  },
+  "empty": {
+    "title": "No favorites yet",
+    "text": "Open a product and use the favorites button to save it here.",
+    "explore": "Explore the store"
+  },
+  "card": {
+    "view": "View product",
+    "addToCart": "Add to cart",
+    "adding": "Adding...",
+    "added": "Added to cart",
+    "chooseOptions": "Choose options",
+    "outOfStock": "Out of stock",
+    "remove": "Remove",
+    "removing": "Removing..."
+  },
+  "button": {
+    "add": "Save to favorites",
+    "remove": "Remove from favorites",
+    "saved": "Saved",
+    "save": "Save",
+    "signInRequired": "Sign in to save favorites",
+    "error": "We couldn't update your favorites. Please try again."
+  }
+}

@@ -8,7 +8,8 @@
  * bg-brand-canvas/80 (see tailwind.config.js).
  */
 :root {
-  --brand-canvas-rgb: 10 10 12; /* #0a0a0c page ground */
+  --brand-backdrop: #040507; /* base of the site-wide page background */
+  --brand-canvas-rgb: 10 10 12; /* #0a0a0c solid fills inside the page */
   --brand-surface-rgb: 17 17 20; /* #111114 one tone step up */
   --brand-card-rgb: 24 24 27; /* #18181b raised surfaces */
   --brand-line-rgb: 39 39 42; /* #27272a borders */
@@ -60,14 +61,14 @@ html[data-mode="dark"] {
 
 @layer base {
   html {
-    background-color: rgb(var(--brand-canvas-rgb));
+    background-color: var(--brand-backdrop);
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     min-height: 100vh;
     min-height: 100dvh;
-    background-color: var(--bg-base);
+    background-color: var(--brand-backdrop);
     color: var(--fg-base);
     /* clip, not hidden: no horizontal page scroll, and sticky still works. */
     overflow-x: clip;
@@ -289,11 +290,71 @@ html[dir="rtl"] .rtl-flip {
 }
 
 /*
- * The homepage is one flat canvas, so the sticky header casts no shadow onto it.
- * Other pages keep the shadow.
+ * Selected text on the homepage is a quiet silver. The accent-colour selection
+ * used elsewhere reads as a lime highlighter over the dark canvas.
  */
-body:has([data-home-canvas]) .fk-site-header {
-  box-shadow: none;
+[data-home-canvas] ::selection {
+  background-color: rgba(190, 210, 235, 0.28);
+  color: #ffffff;
+}
+
+/*
+ * One light of the site background (modules/layout/components/ambient-backdrop):
+ * a white core fading into an ice-blue halo. It is a gradient rather than a blur
+ * filter, so it stays cheap to scroll on long pages.
+ */
+.fk-orb {
+  position: absolute;
+  width: 720px;
+  height: 720px;
+  transform: translate(-50%, -50%);
+  background-image: radial-gradient(
+    circle,
+    rgba(218, 233, 247, 0.257) 0,
+    rgba(217, 231, 246, 0.243) 40px,
+    rgba(213, 229, 246, 0.216) 70px,
+    rgba(208, 226, 245, 0.181) 100px,
+    rgba(203, 223, 243, 0.15) 125px,
+    rgba(196, 219, 242, 0.117) 150px,
+    rgba(189, 215, 240, 0.088) 175px,
+    rgba(183, 211, 239, 0.061) 205px,
+    rgba(175, 206, 237, 0.035) 240px,
+    rgba(171, 203, 236, 0.019) 275px,
+    rgba(167, 201, 236, 0.008) 315px,
+    rgba(165, 200, 235, 0) 360px
+  );
+}
+
+@media (min-width: 1024px) {
+  .fk-orb {
+    width: 1160px;
+    height: 1160px;
+    background-image: radial-gradient(
+      circle,
+      rgba(221, 234, 247, 0.258) 0,
+      rgba(219, 233, 247, 0.245) 60px,
+      rgba(215, 230, 246, 0.216) 110px,
+      rgba(208, 227, 245, 0.178) 160px,
+      rgba(202, 223, 243, 0.143) 200px,
+      rgba(194, 218, 242, 0.111) 240px,
+      rgba(187, 213, 240, 0.082) 280px,
+      rgba(179, 208, 238, 0.054) 330px,
+      rgba(172, 205, 237, 0.033) 380px,
+      rgba(168, 202, 236, 0.016) 440px,
+      rgba(166, 201, 235, 0.007) 500px,
+      rgba(165, 200, 235, 0) 580px
+    );
+  }
+}
+
+/* Loading placeholders: dim blocks that suit the dark page background. */
+.fk-skeleton :is(.bg-gray-100, .bg-gray-200) {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* Film grain for the same background. */
+.fk-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /*

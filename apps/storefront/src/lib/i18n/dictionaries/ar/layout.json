@@ -10,7 +10,8 @@
     "home": "الرئيسية",
     "store": "المتجر",
     "account": "الحساب",
-    "cart": "السلة"
+    "cart": "السلة",
+    "favorites": "المفضلة"
   },
   "language": {
     "label": "اللغة:"
@@ -20,7 +21,9 @@
   },
   "nav": {
     "account": "الحساب",
-    "cartEmpty": "السلة (0)"
+    "cartEmpty": "السلة (0)",
+    "favorites": "المفضلة",
+    "search": "بحث"
   },
   "categoryBar": {
     "label": "الفئات",

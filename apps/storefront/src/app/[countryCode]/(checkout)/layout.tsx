@@ -13,8 +13,8 @@ export default async function CheckoutLayout({
 
   return (
     <I18n>
-    <div className="w-full bg-white relative small:min-h-screen">
-      <div className="h-16 bg-white border-b ">
+    <div className="w-full relative small:min-h-screen">
+      <div className="h-16 border-b border-white/[0.09] bg-[#0b0c0f]/90">
         <nav className="flex h-full items-center content-container justify-between">
           <LocalizedClientLink
             href="/cart"

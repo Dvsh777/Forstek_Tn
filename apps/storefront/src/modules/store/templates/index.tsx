@@ -64,23 +64,9 @@ const StoreTemplate = ({
 
   return (
     <main
-      className="relative isolate min-h-screen overflow-hidden bg-[#08090b] pb-24 pt-10 text-white small:pt-14"
+      className="relative min-h-screen overflow-hidden pb-24 pt-10 text-white small:pt-14"
       data-testid="category-container"
     >
-      {/* Background atmosphere */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute -top-64 left-[8%] h-[550px] w-[550px] rounded-full bg-white/[0.025] blur-[160px]" />
-
-        <div className="absolute right-[-18%] top-[35%] h-[500px] w-[500px] rounded-full bg-zinc-400/[0.018] blur-[160px]" />
-
-        <div className="absolute inset-0 opacity-[0.018] [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:80px_80px]" />
-
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/[0.015] to-transparent" />
-      </div>
-
       <div className="content-container relative">
         <InstantSearch
           indexName={PRODUCT_INDEX_NAME}
@@ -125,7 +111,7 @@ const StoreTemplate = ({
 
           {/* Editorial footer */}
           <div className="mt-7 flex items-center justify-between gap-4 border-t border-white/[0.07] pt-4">
-            <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-zinc-600 small:text-[9px]">
+            <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-zinc-400 small:text-[9px]">
               {t("store.page.curated")}
             </span>
 
@@ -206,7 +192,7 @@ const StoreTemplate = ({
             <div className="flex items-center gap-2">
               <span className="h-1 w-1 bg-white/40" />
 
-              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-zinc-600 small:text-[9px]">
+              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-zinc-400 small:text-[9px]">
                 FORSTEK <span className="text-zinc-700">/</span>{" "}
                 {t("store.page.collection")}
               </span>

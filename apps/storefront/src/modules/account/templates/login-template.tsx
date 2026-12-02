@@ -20,7 +20,7 @@ const LoginTemplate = () => {
   const isSignIn = currentView === LOGIN_VIEW.SIGN_IN
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-[#08090b] px-5 py-12 text-white sm:px-8 sm:py-16">
+    <div className="flex min-h-screen w-full items-center justify-center px-5 py-12 text-white sm:px-8 sm:py-16">
       <main className="w-full max-w-[460px]">
         <div className="mb-9 border-b border-white/10 pb-8 sm:mb-10">
           <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.25em] text-white/40">

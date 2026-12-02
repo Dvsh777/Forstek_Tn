@@ -10,7 +10,8 @@
     "home": "Accueil",
     "store": "Boutique",
     "account": "Compte",
-    "cart": "Panier"
+    "cart": "Panier",
+    "favorites": "Favoris"
   },
   "language": {
     "label": "Langue :"
@@ -20,7 +21,9 @@
   },
   "nav": {
     "account": "Compte",
-    "cartEmpty": "Panier (0)"
+    "cartEmpty": "Panier (0)",
+    "favorites": "Favoris",
+    "search": "Rechercher"
   },
   "categoryBar": {
     "label": "Catégories",

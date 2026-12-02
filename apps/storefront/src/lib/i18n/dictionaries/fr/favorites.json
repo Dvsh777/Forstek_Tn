@@ -1,0 +1,40 @@
+{
+  "eyebrow": "FORSTEK / FAVORIS",
+  "meta": {
+    "title": "Favoris",
+    "description": "Les produits enregistrés dans votre profil client FORSTEK."
+  },
+  "title": "Vos favoris",
+  "subtitle": "Enregistrés dans votre profil client, ils vous suivent sur tous vos appareils.",
+  "countOne": "{count} produit enregistré",
+  "countOther": "{count} produits enregistrés",
+  "signedOut": {
+    "title": "Connectez-vous pour voir vos favoris",
+    "text": "Les favoris sont enregistrés dans votre profil client. Connectez-vous pour consulter vos produits enregistrés et en ajouter de nouveaux.",
+    "signIn": "Se connecter",
+    "createAccount": "Créer un compte"
+  },
+  "empty": {
+    "title": "Aucun favori pour le moment",
+    "text": "Ouvrez un produit et utilisez le bouton favoris pour l'enregistrer ici.",
+    "explore": "Découvrir la boutique"
+  },
+  "card": {
+    "view": "Voir le produit",
+    "addToCart": "Ajouter au panier",
+    "adding": "Ajout en cours...",
+    "added": "Ajouté au panier",
+    "chooseOptions": "Choisir les options",
+    "outOfStock": "Épuisé",
+    "remove": "Retirer",
+    "removing": "Retrait en cours..."
+  },
+  "button": {
+    "add": "Ajouter aux favoris",
+    "remove": "Retirer des favoris",
+    "saved": "Enregistré",
+    "save": "Enregistrer",
+    "signInRequired": "Connectez-vous pour enregistrer des favoris",
+    "error": "Impossible de mettre à jour vos favoris. Veuillez réessayer."
+  }
+}

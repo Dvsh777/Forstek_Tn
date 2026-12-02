@@ -33,7 +33,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
         </LocalizedClientLink>
       </div>
       <div
-        className="flex flex-col gap-4 h-full bg-white w-full"
+        className="flex flex-col gap-4 h-full w-full"
         data-testid="order-details-container"
       >
         <OrderDetails order={order} showStatus />

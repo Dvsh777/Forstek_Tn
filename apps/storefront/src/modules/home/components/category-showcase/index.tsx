@@ -27,7 +27,7 @@ const CategoryShowcase = async ({
           {t("home.categories.title")}
         </h2>
 
-        <ul className="grid grid-cols-2 gap-3 small:grid-cols-4 small:gap-4">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-7 small:grid-cols-4 small:gap-x-6">
           {VERTICALS.map((vertical, position) => {
             const Card = CATEGORY_CARDS[vertical.key]
 

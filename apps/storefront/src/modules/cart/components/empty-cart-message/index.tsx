@@ -7,7 +7,7 @@ const EmptyCartMessage = async () => {
 
   return (
     <section
-      className="flex min-h-[60vh] w-full flex-col items-center justify-center bg-[#08090b] px-5 py-24 text-center text-white sm:px-8"
+      className="flex min-h-[60vh] w-full flex-col items-center justify-center px-5 py-24 text-center text-white sm:px-8"
       data-testid="empty-cart-message"
     >
       <div className="w-full max-w-xl">

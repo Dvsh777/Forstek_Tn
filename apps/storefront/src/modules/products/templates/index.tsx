@@ -2,6 +2,7 @@ import React, { Suspense } from "react"
 
 import { getT } from "@lib/i18n/server"
 import VariantImageGallery from "@modules/products/components/image-gallery/variant-image-gallery"
+import ProductFavorite from "@modules/favorites/components/product-favorite"
 import ProductActions from "@modules/products/components/product-actions"
 import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
 import ProductTabs from "@modules/products/components/product-tabs"
@@ -61,17 +62,7 @@ const ProductTemplate = async ({
 
   return (
     <>
-      <div className="relative isolate">
-        {/* Background atmosphere, as on the store page */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-        >
-          <div className="absolute -top-48 left-[6%] h-[480px] w-[480px] rounded-full bg-white/[0.022] blur-[150px]" />
-          <div className="absolute right-[-14%] top-[30%] h-[460px] w-[460px] rounded-full bg-zinc-400/[0.016] blur-[150px]" />
-          <div className="absolute inset-0 opacity-[0.016] [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:80px_80px]" />
-        </div>
-
+      <div className="relative">
         <div
           className="content-container relative grid grid-cols-1 gap-y-5 py-6 small:grid-cols-[minmax(0,260px)_minmax(0,1fr)_minmax(0,280px)] small:items-start small:gap-x-6 small:py-10 medium:grid-cols-[minmax(0,320px)_minmax(0,1fr)_minmax(0,340px)]"
           data-testid="product-container"
@@ -100,6 +91,9 @@ const ProductTemplate = async ({
             <div className={panel}>
               <PanelHeading label={t("product.panel.purchase")} />
               <ProductActions product={product} region={region} />
+              <Suspense fallback={null}>
+                <ProductFavorite productId={product.id} />
+              </Suspense>
             </div>
           </div>
         </div>

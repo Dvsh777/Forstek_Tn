@@ -17,8 +17,9 @@ const STRIP_SIZE = 12
  * 3. Product strip: the trending collection, or else the newest products
  * 4. Store highlights
  *
- * All four sit on one flat canvas. Sections are separated by space only: give
- * them no background, gradient or divider of their own.
+ * All four float on the site background (see app/layout.tsx). Sections are
+ * separated by space only: give them no background, gradient or divider of their
+ * own.
  */
 const HomeTemplate = async ({
   region,
@@ -66,7 +67,8 @@ const HomeTemplate = async ({
   )
 
   return (
-    <div data-home-canvas className="min-h-screen bg-brand-canvas text-white">
+    // `data-home-canvas` scopes the silver text selection in globals.css.
+    <div data-home-canvas className="min-h-screen text-white">
       <Hero product={latest[0]} />
 
       <CategoryShowcase categories={categories} />

@@ -11,6 +11,7 @@ import enCheckout from "./en/checkout.json"
 import enAccount from "./en/account.json"
 import enOrder from "./en/order.json"
 import enPolicies from "./en/policies.json"
+import enFavorites from "./en/favorites.json"
 
 import frLayout from "./fr/layout.json"
 import frHome from "./fr/home.json"
@@ -23,6 +24,7 @@ import frCheckout from "./fr/checkout.json"
 import frAccount from "./fr/account.json"
 import frOrder from "./fr/order.json"
 import frPolicies from "./fr/policies.json"
+import frFavorites from "./fr/favorites.json"
 
 import arLayout from "./ar/layout.json"
 import arHome from "./ar/home.json"
@@ -35,6 +37,7 @@ import arCheckout from "./ar/checkout.json"
 import arAccount from "./ar/account.json"
 import arOrder from "./ar/order.json"
 import arPolicies from "./ar/policies.json"
+import arFavorites from "./ar/favorites.json"
 
 // One namespace per JSON file. Add new files here (all three languages).
 const dictionaries: Record<AppLanguage, Record<string, unknown>> = {
@@ -50,6 +53,7 @@ const dictionaries: Record<AppLanguage, Record<string, unknown>> = {
     account: enAccount,
     order: enOrder,
     policies: enPolicies,
+    favorites: enFavorites,
   },
   fr: {
     layout: frLayout,
@@ -63,6 +67,7 @@ const dictionaries: Record<AppLanguage, Record<string, unknown>> = {
     account: frAccount,
     order: frOrder,
     policies: frPolicies,
+    favorites: frFavorites,
   },
   ar: {
     layout: arLayout,
@@ -76,6 +81,7 @@ const dictionaries: Record<AppLanguage, Record<string, unknown>> = {
     account: arAccount,
     order: arOrder,
     policies: arPolicies,
+    favorites: arFavorites,
   },
 }
 

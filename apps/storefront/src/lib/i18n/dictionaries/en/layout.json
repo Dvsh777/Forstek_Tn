@@ -10,7 +10,8 @@
     "home": "Home",
     "store": "Store",
     "account": "Account",
-    "cart": "Cart"
+    "cart": "Cart",
+    "favorites": "Favorites"
   },
   "language": {
     "label": "Language:"
@@ -20,7 +21,9 @@
   },
   "nav": {
     "account": "Account",
-    "cartEmpty": "Cart (0)"
+    "cartEmpty": "Cart (0)",
+    "favorites": "Favorites",
+    "search": "Search"
   },
   "categoryBar": {
     "label": "Categories",

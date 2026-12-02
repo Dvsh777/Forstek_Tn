@@ -19,7 +19,7 @@ const AccountLayout = async ({ customer, children }: AccountLayoutProps) => {
   if (!customer) {
     return (
       <div
-        className="flex min-h-screen w-full items-center justify-center bg-[#08090b] text-white"
+        className="flex min-h-screen w-full items-center justify-center text-white"
         data-testid="account-page"
       >
         <main className="flex w-full min-w-0 items-center justify-center">
@@ -32,7 +32,7 @@ const AccountLayout = async ({ customer, children }: AccountLayoutProps) => {
   // Logged-in customer dashboard.
   return (
     <div
-      className="min-h-screen w-full bg-[#08090b] text-white"
+      className="min-h-screen w-full text-white"
       data-testid="account-page"
     >
       <div className="mx-auto w-full max-w-[2200px] px-5 py-8 sm:px-8 sm:py-12 lg:px-12 xl:px-16 2xl:px-20">

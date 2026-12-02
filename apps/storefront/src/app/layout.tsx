@@ -1,5 +1,6 @@
 import { getLanguage } from "@lib/i18n/server"
 import { getBaseURL } from "@lib/util/env"
+import AmbientBackdrop from "@modules/layout/components/ambient-backdrop"
 import { Metadata, Viewport } from "next"
 import "styles/globals.css"
 
@@ -14,7 +15,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0a0a0c",
+  themeColor: "#040507",
   colorScheme: "dark",
 }
 
@@ -33,7 +34,13 @@ export default async function RootLayout(props: {
         <link rel="ucp" href="/.well-known/ucp" />
       </head>
       <body>
-        <main className="relative">{props.children}</main>
+        {/* isolate keeps the backdrop behind the page and above the body.
+            flow-root keeps a page's last margin inside, so the backdrop
+            reaches the very bottom. */}
+        <main className="relative isolate flow-root min-h-[100dvh]">
+          <AmbientBackdrop />
+          {props.children}
+        </main>
       </body>
     </html>
   )

@@ -15,11 +15,14 @@ const boxClass =
 
 const growClass = "group-hover:scale-105"
 
-/** The soft top light shared by all four stages. */
+/**
+ * The soft top light shared by all four stages. It fades out before the edges,
+ * because a stage has no border to contain it.
+ */
 export const StageLight = () => (
   <div
     aria-hidden="true"
-    className="pointer-events-none absolute inset-0 [background-image:radial-gradient(ellipse_at_50%_25%,rgba(255,255,255,0.08),transparent_65%)]"
+    className="pointer-events-none absolute inset-0 [background-image:radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.08),transparent_48%)]"
   />
 )
 

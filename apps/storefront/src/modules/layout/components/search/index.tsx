@@ -194,20 +194,25 @@ const Search = () => {
 
   return (
     <>
-      {/* Header search trigger */}
-      <Link
-        href={`/${countryCode}/search`}
-        onClick={(event) => {
-          event.preventDefault()
-          open()
-        }}
-        aria-label={t("layout.search.ariaLabel")}
-        title={t("layout.search.ariaLabel")}
-        className="group relative flex h-full w-11 items-center justify-center border-l border-white/[0.09] text-zinc-300 transition-colors duration-300 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:bg-white/[0.05] hover:text-white hover:before:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 small:w-12"
-        data-testid="nav-search-button"
-      >
-        <MagnifyingGlass className="h-[17px] w-[17px] transition-transform duration-300 group-hover:scale-110" />
-      </Link>
+      {/* Header search bar: an icon on mobile, an input-style bar from the small breakpoint up. It opens the drawer. */}
+      <div className="flex h-full min-w-0 flex-1 items-center justify-center border-l border-white/[0.09] small:justify-stretch small:px-4">
+        <Link
+          href={`/${countryCode}/search`}
+          onClick={(event) => {
+            event.preventDefault()
+            open()
+          }}
+          aria-label={t("layout.search.ariaLabel")}
+          title={t("layout.search.ariaLabel")}
+          className="group relative flex h-full w-full min-w-0 items-center justify-center gap-3 text-zinc-300 transition-colors duration-300 hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 small:h-10 small:justify-start small:border small:border-white/[0.12] small:bg-white/[0.03] small:px-3.5 small:hover:border-white/30"
+          data-testid="nav-search-button"
+        >
+          <MagnifyingGlass className="h-[17px] w-[17px] shrink-0 transition-transform duration-300 group-hover:scale-110" />
+          <span className="hidden min-w-0 flex-1 truncate text-start text-[12px] font-normal normal-case tracking-normal text-zinc-500 transition-colors group-hover:text-zinc-300 small:block">
+            {t("layout.search.placeholder")}
+          </span>
+        </Link>
+      </div>
 
       {/* Search drawer */}
       <SearchDrawer isOpen={isOpen} close={close}>

@@ -8,6 +8,7 @@ import { signout } from "@lib/data/customer"
 import { useT } from "@lib/i18n/provider"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import HeartIcon from "@modules/favorites/components/heart-icon"
 import ChevronDown from "@modules/common/icons/chevron-down"
 import MapPin from "@modules/common/icons/map-pin"
 import Package from "@modules/common/icons/package"
@@ -50,6 +51,12 @@ const AccountNav = ({
       href: "/account/orders",
       icon: <Package size={18} />,
       testId: "orders-link",
+    },
+    {
+      label: t("account.nav.favorites"),
+      href: "/favorites",
+      icon: <HeartIcon className="h-[18px] w-[18px]" />,
+      testId: "favorites-link",
     },
   ]
 
